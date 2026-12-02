@@ -1,0 +1,16 @@
+# Copy to ~/.config/deckhand/config.toml
+# Validate with: deckhand check-config ~/.config/deckhand/config.toml
+
+[general]
+log_level = "INFO"   # DEBUG, INFO, WARNING, ERROR
+brightness = 60      # master brightness for decks and screens, 0-100
+
+[devices]
+# Pin each role to a device. Find serials with `deckhand devices`.
+# contextual_serial = "A00XXXXXXXXXX"   # Stream Deck MK.2
+# global_serial     = "A00YYYYYYYYYY"   # Stream Deck +
+
+[apps]
+# Applications that always get an icon on the contextual deck, in this order.
+# When one is not running, its icon is a launcher.
+pinned = ["discord", "steam", "youtube_music"]

@@ -1,0 +1,7 @@
+{
+  "uuid": "deckhand-focus@deckhand",
+  "name": "Deckhand Focus",
+  "description": "Exposes the focused window and running applications over D-Bus for Deckhand.",
+  "shell-version": ["46"],
+  "version": 1
+}

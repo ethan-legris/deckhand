@@ -1,0 +1,5 @@
+# Grant the logged-in user access to Elgato devices (vendor id 0fd9) without root.
+# Install: sudo cp packaging/udev/70-deckhand.rules /etc/udev/rules.d/
+#          sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0fd9", TAG+="uaccess"

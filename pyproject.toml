@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deckhand-sd"
+version = "0.1.0"
+description = "Context-aware control surface for Elgato Stream Deck MK.2 and Stream Deck + on Linux."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["stream-deck", "linux", "gnome", "automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: GTK",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = ["pillow>=10.1"]
+
+[project.optional-dependencies]
+hardware = ["streamdeck>=0.9.5"]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+deckhand = "deckhand.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deckhand"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/deckhand"]
+
+[[tool.mypy.overrides]]
+module = ["StreamDeck.*"]
+ignore_missing_imports = true
